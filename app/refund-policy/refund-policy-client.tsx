@@ -137,7 +137,7 @@ export default function RefundPolicyPageClient() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-gray-900">Confidentiality & Privacy</p>
+            <h2 className="text-2xl font-semibold text-gray-900">Confidentiality & Privacy</h2>
             <p className="mt-3">All user data is processed securely in accordance with:</p>
             <ul className="mt-3 space-y-2 list-disc list-inside">
               <li>Our payment processor's privacy policy</li>
