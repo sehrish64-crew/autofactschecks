@@ -290,7 +290,33 @@ export default function GetReportForm({ isOpen, onClose, preselectedPackage, pre
               </Select>
             </div>
 
-          
+            <div>
+              <Label className="block text-sm font-semibold text-gray-900 mb-2">Package</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {packages.map((pkg) => (
+                  <div
+                    key={pkg.id}
+                    className={`rounded-lg border border-gray-200 bg-white p-3 transition-shadow hover:shadow-sm ${
+                      selectedPackage === pkg.id ? 'ring-2 ring-blue-300' : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPackage(pkg.id)}
+                      className="w-full text-left"
+                    >
+                      <div className="font-semibold">{pkg.name}</div>
+                      <div className="text-sm text-gray-500 mt-1">
+                        {formatCurrency(
+                          getPrice(pkg.id as any, selectedCountry.currency),
+                          selectedCountry.currency
+                        )}
+                      </div>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {error && (
               <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
